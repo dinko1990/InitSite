@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Silo Init Mock</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebarTop">
+        <button id="btnToggleSidebar" class="iconBtn" title="Collapse / Expand" aria-label="Collapse / Expand">
+          ☰
+        </button>
+        <div class="brand">
+          <div class="brandDot"></div>
+          <div class="brandText">
+            <div class="brandTitle">Field Init</div>
+            <div class="brandSub">Offline Mock</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebarNav">
+        <button id="navSites" class="navItem active" title="Sites">
+          <span class="navIcon">🗺️</span>
+          <span class="navText">Sites</span>
+        </button>
+
+        <button id="navNotifications" class="navItem" title="Notifications">
+          <span class="navIcon">🔔</span>
+          <span class="navText">Notifications</span>
+          <span id="notifCount" class="navBadge hidden">0</span>
+        </button>
+
+        <button id="navAddSite" class="navItem" title="Add Site">
+          <span class="navIcon">➕</span>
+          <span class="navText">Add Site</span>
+        </button>
+
+        <button id="navLogout" class="navItem danger" title="Logout">
+          <span class="navIcon">⎋</span>
+          <span class="navText">Logout</span>
+        </button>
+      </nav>
+
+      <div class="sidebarSection">
+        <div class="sectionTitle">All Sites</div>
+        <div id="siteList" class="siteList"></div>
+      </div>
+
+      <div class="sidebarFooter">
+        <div class="tinyMuted">Init flow: map site → silos → sensors</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbarLeft">
+          <h1 id="pageTitle">Sites</h1>
+          <div id="pageSubtitle" class="muted">Select a site from the left.</div>
+        </div>
+
+        <div class="topbarRight">
+          <button id="btnExportJson" class="btn secondary" title="Export payload JSON (Field→Silo→Sensors)">
+            Export JSON
+          </button>
+        </div>
+      </header>
+
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+
+  <!-- Modal: Add Site (camera scan mock) -->
+  <div id="modalBackdrop" class="modalBackdrop hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modalHeader">
+        <div>
+          <div class="modalTitle">Add New Site</div>
+          <div class="tinyMuted">Mock scan: open camera preview + generate random nearby location.</div>
+        </div>
+        <button id="btnCloseModal" class="iconBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="grid2">
+          <label class="field">
+            <span class="label">Site Name</span>
+            <input id="newSiteName" type="text" placeholder="e.g., Field Alpha" />
+          </label>
+
+          <label class="field">
+            <span class="label">Owner</span>
+            <input id="newSiteOwner" type="text" placeholder="e.g., Tamir" />
+          </label>
+
+          <label class="field">
+            <span class="label">Description</span>
+            <input id="newSiteDesc" type="text" placeholder="Short description..." />
+          </label>
+
+          <label class="field">
+            <span class="label"># of Silos</span>
+            <input id="newSiteSilos" type="number" min="1" max="20" value="3" />
+          </label>
+        </div>
+
+        <div class="scanBox">
+          <div class="scanHeader">
+            <div class="scanTitle">Camera Preview (optional)</div>
+            <div class="tinyMuted">Works on HTTPS or localhost in most browsers.</div>
+          </div>
+          <video id="cameraPreview" class="camera" autoplay playsinline muted></video>
+          <div class="scanActions">
+            <button id="btnStartCamera" class="btn secondary">Start Camera</button>
+            <button id="btnStopCamera" class="btn secondary">Stop Camera</button>
+            <button id="btnScanCreate" class="btn">Scan & Create Site</button>
+          </div>
+          <div id="scanResult" class="tinyMuted"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: JSON export -->
+  <div id="jsonBackdrop" class="modalBackdrop hidden" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal">
+      <div class="modalHeader">
+        <div>
+          <div class="modalTitle">Export JSON Payload</div>
+          <div class="tinyMuted">This is what you’d send to the BE when online.</div>
+        </div>
+        <button id="btnCloseJson" class="iconBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modalBody">
+        <textarea id="jsonOutput" class="jsonBox" spellcheck="false"></textarea>
+        <div class="scanActions">
+          <button id="btnCopyJson" class="btn">Copy</button>
+          <button id="btnCloseJson2" class="btn secondary">Close</button>
+        </div>
+        <div id="jsonCopyResult" class="tinyMuted"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
